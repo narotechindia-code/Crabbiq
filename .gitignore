@@ -1,0 +1,19 @@
+# Dependencies & Build Outputs
+node_modules/
+windows/node_modules/
+windows/dist-electron/
+windows/dist-renderer/
+windows/resources/bin/*.exe
+dist/
+
+# Android Build & Local Secrets
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/*.jks
+
+# Wrangler / OS
+.wrangler/
+.DS_Store
+Thumbs.db

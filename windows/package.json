@@ -1,0 +1,57 @@
+{
+  "name": "crabbiq-windows",
+  "version": "1.0.0",
+  "description": "CRABBIQ — All-in-One Downloader for Windows",
+  "author": "Narotech India",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "start": "electron .",
+    "pack:dir": "electron-builder --win dir --x64",
+    "test": "node tests/engine.test.js"
+  },
+  "build": {
+    "appId": "com.crabbiq.downloader",
+    "productName": "CRABBIQ",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "dist-renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "*.exe"
+        ]
+      },
+      {
+        "from": "resources/logo.png",
+        "to": "logo.png"
+      }
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "resources/icon.ico"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "png-to-ico": "^2.1.8",
+    "vite": "^6.0.3"
+  }
+}
