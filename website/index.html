@@ -115,39 +115,99 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 16px;
+      margin-bottom: 18px;
     }
+    .dl-btn {
+      position: relative;
+      overflow: hidden;
+      min-width: 270px;
+      padding: 16px 26px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.2s ease;
+    }
+    .dl-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .dl-btn:hover::before { left: 140%; }
+    .dl-btn:hover { transform: translateY(-3px); }
+    .dl-btn:active { transform: scale(0.96); }
+    .dl-btn.clicked { animation: btnPop 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes btnPop {
+      0% { transform: scale(0.95); }
+      45% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .dl-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transform: scale(0);
+      animation: rippleOut 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes rippleOut {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    .dl-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      z-index: 1;
+    }
+    .dl-os-icon {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .dl-btn:hover .dl-os-icon { transform: scale(1.1) rotate(-3deg); }
+    .dl-btn-title { display: block; font-size: 16px; font-weight: 800; line-height: 1.15; }
+    .dl-btn-sub { display: block; font-size: 12px; font-weight: 500; opacity: 0.82; margin-top: 2px; }
+    .dl-arrow {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      z-index: 1;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dl-btn:hover .dl-arrow { transform: translateY(3px); }
+    .dl-btn.clicked .dl-arrow { animation: arrowBounce 0.55s ease; }
+    @keyframes arrowBounce {
+      0% { transform: translateY(0); }
+      40% { transform: translateY(6px); }
+      100% { transform: translateY(0); }
+    }
+
     .btn-win {
       background: #111115;
       color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 14px 24px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s ease;
-      box-shadow: 0 8px 20px rgba(17, 17, 21, 0.12);
+      box-shadow: 0 12px 28px rgba(17, 17, 21, 0.16);
     }
-    .btn-win:hover { transform: translateY(-1px); }
+    .btn-win:hover { box-shadow: 0 16px 34px rgba(17, 17, 21, 0.24); }
     .btn-android {
       background: var(--accent);
       color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 14px 24px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s ease, filter 0.15s ease;
-      box-shadow: 0 8px 20px rgba(237, 18, 24, 0.22);
+      box-shadow: 0 12px 28px rgba(237, 18, 24, 0.26);
     }
-    .btn-android:hover { transform: translateY(-1px); filter: brightness(0.95); }
+    .btn-android:hover { box-shadow: 0 16px 36px rgba(237, 18, 24, 0.36); filter: brightness(1.04); }
     .specs { font-size: 13px; color: var(--muted); margin-bottom: 18px; line-height: 1.6; }
     .specs a { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .pill {
@@ -305,7 +365,7 @@
       .hero { padding: 48px 18px 40px; }
       .hero p { font-size: 16px; }
       .cta-row { flex-direction: column; }
-      .btn-win, .btn-android { width: 100%; padding: 15px 20px; font-size: 16px; }
+      .dl-btn { width: 100%; min-width: 0; padding: 17px 22px; }
       .outer-frame { padding: 16px; border-radius: 20px; }
       .mock-body { grid-template-columns: 1fr; }
       .mock-list { border-right: none; border-bottom: 1px solid var(--border); }
@@ -339,11 +399,34 @@
     <p>The fast, minimal, all-in-one downloader for videos, audio, images, and files on Windows and Android. Engineered by Narotech India.</p>
 
     <div class="cta-row">
-      <a class="btn-win" href="https://github.com/narotechindia-code/Crabbiq/releases/latest/download/CRABBIQ-Setup-x64.exe">
-        Download for Windows
+      <a class="dl-btn btn-win" href="https://github.com/narotechindia-code/Crabbiq/releases/latest/download/CRABBIQ-Setup-x64.exe" data-label="Download for Windows">
+        <span class="dl-btn-left">
+          <svg class="dl-os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/>
+          </svg>
+          <span>
+            <span class="dl-btn-title">Download for Windows</span>
+            <span class="dl-btn-sub">Installer (.exe) • Windows 10/11 x64</span>
+          </span>
+        </span>
+        <svg class="dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16"/>
+        </svg>
       </a>
-      <a class="btn-android" href="https://github.com/narotechindia-code/Crabbiq/releases/latest/download/CRABBIQ-android-release.apk">
-        Download for Android
+
+      <a class="dl-btn btn-android" href="https://github.com/narotechindia-code/Crabbiq/releases/latest/download/CRABBIQ-android-release.apk" data-label="Download for Android">
+        <span class="dl-btn-left">
+          <svg class="dl-os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85l1.84 3.18C3.51 11.09 1.69 13.85 1.5 17h21c-.19-3.15-2.01-5.91-4.9-7.52zM7 14.25a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+          </svg>
+          <span>
+            <span class="dl-btn-title">Download for Android</span>
+            <span class="dl-btn-sub">Signed APK • Android 7.0+</span>
+          </span>
+        </span>
+        <svg class="dl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16"/>
+        </svg>
       </a>
     </div>
     <div class="specs">
@@ -475,6 +558,31 @@
     }
     document.querySelectorAll('.mock-row, .dock-btn').forEach(el => {
       el.addEventListener('click', () => selectIdx(Number(el.dataset.idx)));
+    });
+
+    document.querySelectorAll('.dl-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'dl-ripple';
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${(e.clientX ? e.clientX - rect.left : rect.width / 2) - size / 2}px`;
+        ripple.style.top = `${(e.clientY ? e.clientY - rect.top : rect.height / 2) - size / 2}px`;
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 680);
+
+        btn.classList.remove('clicked');
+        void btn.offsetWidth;
+        btn.classList.add('clicked');
+
+        const titleEl = btn.querySelector('.dl-btn-title');
+        const original = btn.dataset.label;
+        if (titleEl) {
+          titleEl.textContent = 'Starting Download...';
+          setTimeout(() => { titleEl.textContent = original; }, 1800);
+        }
+      });
     });
   </script>
 </body>
