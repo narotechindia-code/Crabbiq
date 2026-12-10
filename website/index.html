@@ -34,20 +34,26 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Ambient crimson glow contained within viewport */
+    /* Ambient crimson glow contained strictly inside overflow-hidden wrapper */
+    .glow-wrap {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
     .hero-glow {
       position: absolute;
-      top: -100px;
+      top: -110px;
       left: 50%;
       transform: translateX(-50%) rotate(-10deg);
-      width: min(100vw, 1060px);
-      height: 460px;
+      width: 900px;
+      max-width: 100%;
+      height: 440px;
       background:
         radial-gradient(ellipse at 35% 45%, rgba(237, 18, 24, 0.14), transparent 62%),
         radial-gradient(ellipse at 70% 50%, rgba(237, 18, 24, 0.08), transparent 60%);
       filter: blur(55px);
-      pointer-events: none;
-      z-index: 0;
     }
 
     /* Floating Navbar */
@@ -368,16 +374,16 @@
       .nav-links { display: none; }
       .mobile-hero-logo {
         display: block;
-        width: 84px;
-        height: 84px;
-        margin: 0 auto 20px;
+        width: 136px;
+        height: 136px;
+        margin: 0 auto 22px;
         object-fit: contain;
-        filter: drop-shadow(0 10px 22px rgba(237, 18, 24, 0.18));
+        filter: drop-shadow(0 12px 26px rgba(237, 18, 24, 0.22));
       }
-      .hero { padding: 32px 18px 40px; }
+      .hero { padding: 24px 16px 40px; width: 100%; }
       .hero p { font-size: 16px; }
-      .cta-row { flex-direction: column; }
-      .dl-btn { width: 100%; min-width: 0; padding: 17px 22px; }
+      .cta-row { flex-direction: column; align-items: stretch; width: 100%; }
+      .dl-btn { width: 100%; min-width: 0; padding: 17px 20px; }
       .outer-frame { padding: 16px; border-radius: 20px; }
       .mock-body { grid-template-columns: 1fr; }
       .mock-list { border-right: none; border-bottom: 1px solid var(--border); }
@@ -387,7 +393,7 @@
   </style>
 </head>
 <body>
-  <div class="hero-glow"></div>
+  <div class="glow-wrap"><div class="hero-glow"></div></div>
 
   <div class="nav-wrap">
     <nav class="navbar">
