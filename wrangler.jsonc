@@ -1,11 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "crabbiq",
+  "main": "website/worker.js",
   "compatibility_date": "2026-12-08",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "website"
+    "directory": "website",
+    "binding": "ASSETS"
   }
 }
