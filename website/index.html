@@ -121,15 +121,19 @@
     .dl-btn {
       position: relative;
       overflow: hidden;
-      min-width: 270px;
-      padding: 16px 26px;
+      min-width: 280px;
+      padding: 16px 28px;
       border-radius: 16px;
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 16px;
       cursor: pointer;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .mobile-hero-logo {
+      display: none;
     }
     .dl-btn::before {
       content: '';
@@ -362,7 +366,15 @@
 
     @media (max-width: 760px) {
       .nav-links { display: none; }
-      .hero { padding: 48px 18px 40px; }
+      .mobile-hero-logo {
+        display: block;
+        width: 84px;
+        height: 84px;
+        margin: 0 auto 20px;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 22px rgba(237, 18, 24, 0.18));
+      }
+      .hero { padding: 32px 18px 40px; }
       .hero p { font-size: 16px; }
       .cta-row { flex-direction: column; }
       .dl-btn { width: 100%; min-width: 0; padding: 17px 22px; }
@@ -395,6 +407,7 @@
 
   <!-- Box 1: Hero -->
   <section class="hero">
+    <img src="./logo.png" alt="CRABBIQ" class="mobile-hero-logo" />
     <h1>One Link.<br />Everything You Need.<br /><span>Download It.</span></h1>
     <p>The fast, minimal, all-in-one downloader for videos, audio, images, and files on Windows and Android. Engineered by Narotech India.</p>
 
